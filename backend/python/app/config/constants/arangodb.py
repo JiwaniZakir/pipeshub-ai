@@ -71,6 +71,9 @@ class Connectors(Enum):
 
     RSS = "RSS"
 
+    CODING_SANDBOX = "CODING_SANDBOX"
+    DATABASE_SANDBOX = "DATABASE_SANDBOX"
+
 
 class AppGroups(Enum):
     GOOGLE_WORKSPACE = "Google Workspace"
@@ -144,6 +147,7 @@ class CollectionNames(Enum):
     MEETINGS = "meetings"
     PRODUCTS = "products"
     DEALS = "deals"
+    ARTIFACTS = "artifacts"
 
     # Users and groups
     PEOPLE = "people"
@@ -314,6 +318,7 @@ class RecordTypes(Enum):
     MEETING = "MEETING"
     CASE = "CASE"
     TASK = "TASK"
+    ARTIFACT = "ARTIFACT"
 
 class RecordRelations(Enum):
     PARENT_CHILD = "PARENT_CHILD"
@@ -383,5 +388,6 @@ RECORD_TYPE_COLLECTION_MAPPING = {
     "DATASOURCE": CollectionNames.WEBPAGES.value,
     "PULL_REQUEST": CollectionNames.PULLREQUESTS.value,
     "MEETING": CollectionNames.MEETINGS.value,
+    "ARTIFACT": CollectionNames.ARTIFACTS.value,
     # Note: MESSAGE, DRIVE, SHAREPOINT_*, and other types are stored only in records collection
 }

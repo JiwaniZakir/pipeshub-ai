@@ -14,6 +14,7 @@ import {
   SSEAnswerChunkEvent,
   SSECompleteEvent,
   SSEErrorEvent,
+  SSEArtifactEvent,
   AvailableLlmModel,
   SearchRequest,
   SearchResponse,
@@ -25,6 +26,7 @@ export interface StreamMessageCallbacks {
   onStatus?: (data: SSEStatusEvent) => void;
   onChunk?: (data: SSEAnswerChunkEvent) => void;
   onComplete?: (data: SSECompleteEvent) => void;
+  onArtifact?: (data: SSEArtifactEvent) => void;
   onError?: (error: Error) => void;
   signal?: AbortSignal;
 }
@@ -208,6 +210,12 @@ export const ChatApi = {
             case 'tool_call':
             case 'tool_success':
               // Backend uses tools to fetch additional information - safe to ignore
+              break;
+            case 'artifact':
+              callbacks.onArtifact?.(event.data as SSEArtifactEvent);
+              break;
+            case 'metadata':
+              // Citations / enrichment hints — UI uses answer_chunk + complete; ignore payload
               break;
             case 'error':
               // SSE error events may be non-fatal — the backend might still
