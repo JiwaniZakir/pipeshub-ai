@@ -18,11 +18,7 @@ import { AgentsApi } from '@/app/(main)/agents/api';
 import { useChatStore } from './store';
 import { debugLog } from './debug-logger';
 import { loadHistoricalMessages } from './runtime';
-<<<<<<< Updated upstream
-import type { StreamChatRequest, StatusMessage, ModelOverride } from './types';
-=======
 import type { StreamChatRequest, StatusMessage, ModelOverride, SSEConnectedEvent, ChatArtifact, SSEArtifactEvent } from './types';
->>>>>>> Stashed changes
 import {
   buildCitationMapsFromStreaming,
 } from './components/message-area/response-tabs/citations';
